@@ -34,7 +34,7 @@ export default function OrdersTab({
   // แก้บั๊กเดิม: ตัวกรองย่อยที่เลือกไว้ค้างอยู่ (เช่น "รอเทรด") จะยังกรองข้อมูลต่อแม้สลับไปแท็บอื่นที่ไม่ได้
   // แสดงปุ่มนั้นให้เห็นแล้ว ทำให้ข้อมูลของประเภทอื่น (เช่น ตีบอส) หายไปทั้งหมดแบบไม่มีสาเหตุที่มองเห็นได้
   const changeTypeFilter = (t) => {
-    setFilter(t);
+    setFilter(current => current === t ? "all" : t);
     setTradeFilter("all");
     setHireFilter("all");
   };
@@ -80,11 +80,10 @@ export default function OrdersTab({
         <option value="amount_asc">เรียง: ราคาน้อย-มาก</option>
       </select>
       <div style={{ display: "flex", gap: 6, overflowX: "auto", marginBottom: 8, paddingBottom: 2 }}>
-        <button className={"pgs-chip" + (filter === "all" ? " active" : "")} onClick={() => changeTypeFilter("all")}>ทั้งหมด</button>
-        <button className={"pgs-chip" + (filter === "sell_pokemon" ? " active" : "")} onClick={() => changeTypeFilter("sell_pokemon")}>{ORDER_TYPES.sell_pokemon?.emoji} เทรด</button>
-        <button className={"pgs-chip" + (filter === "hire_boss" ? " active" : "")} onClick={() => changeTypeFilter("hire_boss")}>{ORDER_TYPES.hire_boss?.emoji} ตีบอส</button>
+        <button className={"pgs-chip" + (filter === "sell_pokemon" ? " active" : "")} onClick={() => changeTypeFilter("sell_pokemon")}>{ORDER_TYPES.sell_pokemon?.emoji} ขาย Pokemon</button>
+        <button className={"pgs-chip" + (filter === "hire_boss" ? " active" : "")} onClick={() => changeTypeFilter("hire_boss")}>{ORDER_TYPES.hire_boss?.emoji} จ้างตี</button>
         <button className={"pgs-chip" + (filter === "hire_invite" ? " active" : "")} onClick={() => changeTypeFilter("hire_invite")}>{ORDER_TYPES.hire_invite?.emoji} เชิญตี</button>
-        <button className={"pgs-chip" + (filter === "hire_farm" ? " active" : "")} onClick={() => changeTypeFilter("hire_farm")}>{ORDER_TYPES.hire_farm?.emoji} {ORDER_TYPES.hire_farm?.short}</button>
+        <button className={"pgs-chip" + (filter === "hire_farm" ? " active" : "")} onClick={() => changeTypeFilter("hire_farm")}>{ORDER_TYPES.hire_farm?.emoji} ฟาร์ม</button>
         <button className={"pgs-chip" + (showAdv ? " active" : "")} onClick={() => setShowAdv(s => !s)}><ListFilter size={12} style={{ verticalAlign: -2 }} /> ตัวกรอง</button>
       </div>
       {filter === "sell_pokemon" && (
